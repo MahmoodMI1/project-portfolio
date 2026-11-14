@@ -8,6 +8,8 @@
   var closeBtn = document.getElementById('close');
   var current = 0, locked = false, LOCK_MS = 1000;
   root.classList.add('snap');
+  // We place the screens ourselves; stop the browser restoring an old scroll offset on refresh.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   screens.forEach(function(s, i){
     var b = document.createElement('button');
@@ -52,8 +54,16 @@
     var sc = screens[next];
     sc.scrollTop = fromBelow ? sc.scrollHeight : 0;
     current = next;
+    syncHash();
     place(!instant);
     locked = true; setTimeout(function(){ locked = false; }, instant ? 0 : LOCK_MS);
+  }
+  // Keep the address bar on the chapter you're looking at, so a refresh
+  // brings you back to it. The start screen keeps a clean URL.
+  function syncHash(){
+    if (reader.classList.contains('open')) return;
+    var id = screens[current].id;
+    history.replaceState(null, '', id === 'top' ? location.pathname + location.search : '#' + id);
   }
   function indexOf(id){
     for (var i = 0; i < screens.length; i++) if (screens[i].id === id) return i;
@@ -135,7 +145,7 @@
     reader.classList.remove('open'); root.classList.remove('reading');
     Array.prototype.forEach.call(reader.querySelectorAll('video'), function(v){ v.pause(); });
     document.title = 'Mahmood Idelbi';
-    history.replaceState(null, '', '#' + screens[current].id);
+    syncHash();
   }
   closeBtn.addEventListener('click', closeArticle);
 
@@ -150,9 +160,9 @@
     }
     var i = indexOf(id);
     if (i > -1){
-      if (reader.classList.contains('open')){ closeArticle(); if (i !== current){ current = i; place(false); } }
+      if (reader.classList.contains('open')){ if (i !== current){ current = i; place(false); } closeArticle(); }
       else goTo(i, instant);
-    }
+    } else if (instant) goTo(0, true); // unknown #name on load: start at the top with a clean URL
   }
   window.addEventListener('hashchange', function(){ route(false); });
 
@@ -164,7 +174,6 @@
     var i = indexOf(decodeURIComponent(a.getAttribute('href').slice(1)));
     if (i < 0 || reader.classList.contains('open')) return;
     e.preventDefault();
-    history.replaceState(null, '', '#' + screens[i].id);
     if (!locked) goTo(i);
   });
   window.addEventListener('resize', refresh);

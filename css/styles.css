@@ -49,6 +49,10 @@ html.reading,html.reading body{overflow:hidden}
   #everyday [data-root] > div[aria-hidden]{min-height:100%}
   .artwrap .body{grid-template-columns:1fr !important;gap:48px !important;padding-top:56px !important}
   .artwrap .side{border-left:0 !important;padding-left:0 !important}
+  #top .social{top:18px !important;right:16px !important;gap:8px !important;font-size:12px !important;letter-spacing:.14em !important}
+  #top .social a{padding:0 16px !important}
+  /* the "Links" note repeats the links in the status box right above it */
+  .artwrap .side .note + .note{display:none}
   .artwrap .hdr{min-height:0 !important;padding-top:84px !important}
   .artwrap .sec h2{font-size:34px !important}
   .artwrap .num{font-size:inherit}
@@ -69,6 +73,11 @@ html.reading,html.reading body{overflow:hidden}
 /* ---------- chapter screens ---------- */
 #top a{color:#FFFDF8;text-decoration:none}
 #top a:hover{color:#FFFFFF}
+#top .social{position:absolute;top:28px;right:32px;z-index:2;display:flex;gap:12px;font:600 13px 'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase}
+#top .social a{min-height:44px;display:flex;align-items:center;padding:0 22px;border-radius:999px;border:1px solid rgba(255,253,248,.8);background:rgba(28,34,64,.18);backdrop-filter:blur(4px);box-shadow:0 8px 24px rgba(30,30,70,.25);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+#top .social a.solid{background:#FFFDF8;color:#1C2240;border-color:#FFFDF8}
+#top .social a:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(30,30,70,.35);background:rgba(28,34,64,.32)}
+#top .social a.solid:hover{background:#FFFFFF;color:#1C2240}
 #top .painted-sky{background-image:url(../assets/sky.jpg);background-size:cover;background-position:center 40%}
 #everyday a{color:#2A1C10;text-decoration:none}
 #everyday a:hover{color:#7A3B1A}

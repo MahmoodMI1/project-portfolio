@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1C2240">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C2240'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-weight='900' font-size='30' text-anchor='middle' fill='%23F6B9CF'%3EMI%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;0,9..144,900;1,9..144,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=5">
 </head>
 <body>
 <div id="stage"><div id="track">
@@ -19,11 +19,15 @@
   <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(28, 34, 64, 0.12)"></div>
   <main style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 28px; max-width: 1280px">
     <h1 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 900; font-size: clamp(60px, 8.5vw, 144px); line-height: 0.92; letter-spacing: 0.01em; text-transform: uppercase; text-shadow: 0 2px 30px rgba(30, 30, 70, 0.45)">Mahmood<br>Idelbi</h1>
-    <div style="display: flex; flex-direction: column; gap: 4px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: clamp(20px, 2vw, 28px); line-height: 1.4; text-shadow: 0 1px 14px rgba(30, 30, 70, 0.6)">
-      <p style="margin: 0">Moved to the US alone with a dream of becoming a creator.</p>
-      <p style="margin: 0">Now I build software, backend systems and AI from scratch.</p>
+    <div style="display: flex; flex-direction: column; gap: 4px; max-width: 760px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: clamp(20px, 2vw, 28px); line-height: 1.4; text-shadow: 0 1px 14px rgba(30, 30, 70, 0.6)">
+      <p style="margin: 0">I’m a junior in computer science at GMU, passionate about software and AI.</p>
+      <p style="margin: 0">I build apps that solve real problems, backend systems from scratch, and machine learning models down to the math.</p>
     </div>
   </main>
+  <nav class="social" aria-label="Profiles">
+    <a class="solid" href="https://www.linkedin.com/in/mahmoodidelbi/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/MahmoodMI1" target="_blank" rel="noopener">GitHub</a>
+  </nav>
   <a href="#everyday" aria-label="Begin the story" style="position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255, 253, 248, 0.7); border-radius: 999px">
     <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2v14M3 10l6 6 6-6"></path></svg>
   </a>
@@ -33,7 +37,7 @@
 
   <div style="position: relative; height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
     <section style="display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
-      <h2 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 900; font-size: clamp(48px, 6.4vw, 104px); line-height: 0.92; letter-spacing: 0.01em; text-transform: uppercase; color: #1E140B">Software in<br>everyday life</h2>
+      <h2 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 900; font-size: clamp(48px, 6.4vw, 104px); line-height: 0.92; letter-spacing: 0.01em; text-transform: uppercase; color: #1E140B">Software guy<br>at work</h2>
       <p style="margin: 6px 0 0; max-width: 680px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: clamp(20px, 1.7vw, 25px); line-height: 1.45; color: #3B2A1A">I work full time to support myself and help my family. That never took away my spark to build things. At my job as an access control specialist in a data center, I’ve always been the software solutions guy.</p>
     </section>
 
@@ -232,6 +236,6 @@
 </article></div>
 </div>
 <button id="close" aria-label="Go back"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 9H2M8 3L2 9l6 6"></path></svg><span>Back</span></button>
-<script src="js/script.js"></script>
+<script src="js/script.js?v=3"></script>
 </body>
 </html>

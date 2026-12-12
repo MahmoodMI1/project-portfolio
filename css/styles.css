@@ -267,3 +267,92 @@ html.reading,html.reading body{overflow:hidden}
 .t-desk .next a{border:0;color:#F6EFE2}
 .t-desk .next small{display:block;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
 .t-desk .next strong{font-family:'Fraunces',serif;font-weight:900;font-size:40px;text-transform:uppercase}
+
+/* ==== FONT TRIAL: one display font per chapter, to compare on the real art ====
+   The chapters use inline styles, so these overrides need !important.
+   Delete this whole block to go back to Fraunces / Cormorant / Jost. */
+
+/* Body text everywhere on the chapters: a clean modern sans */
+.screen [data-root],
+.screen [style*="Cormorant"],
+.screen [style*="Jost"],
+#top .social{font-family:'Schibsted Grotesk',system-ui,sans-serif !important;font-style:normal !important}
+/* Cormorant ran large to make up for its small letters; bring the leads down */
+.screen p[style*="Cormorant"],
+.screen div[style*="Cormorant"]{font-size:clamp(17px,1.45vw,21px) !important;line-height:1.55 !important;font-weight:400 !important}
+.screen span[style*="Cormorant"]{font-size:16px !important;line-height:1.5 !important;font-weight:400 !important}
+
+/* Start + Let's talk: Anybody, stretched wide */
+#top [style*="Fraunces"],
+#contact [style*="Fraunces"]{font-family:'Anybody',sans-serif !important;font-variation-settings:'wdth' 140,'wght' 900;letter-spacing:-.01em !important}
+#top h1{font-size:clamp(52px,7vw,124px) !important}
+#contact h2{font-size:clamp(56px,7.5vw,128px) !important}
+#contact p[style*="Fraunces"]{font-variation-settings:'wdth' 120,'wght' 700}
+
+/* Software guy at work: Syne ExtraBold */
+#everyday [style*="Fraunces"]{font-family:'Syne',sans-serif !important;font-weight:800 !important;letter-spacing:-.01em !important}
+#everyday h2{font-size:clamp(44px,5.2vw,84px) !important}
+#everyday span[style*="Fraunces"]{font-size:23px !important}
+
+/* Freelance: Unbounded */
+#freelance [style*="Fraunces"]{font-family:'Unbounded',sans-serif !important;font-weight:800 !important;letter-spacing:-.02em !important;text-transform:none !important}
+#freelance h2{font-size:clamp(48px,5.6vw,92px) !important}
+#freelance span[style*="Fraunces"]{font-size:23px !important;font-weight:700 !important}
+
+/* AI / ML: Darumadrop One */
+#ai [style*="Fraunces"]{font-family:'Darumadrop One',sans-serif !important;font-weight:400 !important;letter-spacing:0 !important}
+#ai h2{font-size:clamp(72px,8.5vw,136px) !important}
+#ai span[style*="Fraunces"]{font-size:27px !important}
+
+/* Learning: Tilt Warp */
+#learning [style*="Fraunces"]{font-family:'Tilt Warp',sans-serif !important;font-weight:400 !important;letter-spacing:-.01em !important;text-transform:none !important}
+#learning span[style*="Fraunces"]{font-size:24px !important}
+
+/* ---- Case-study pages: same font as their chapter ---- */
+/* body text: modern sans everywhere (was Cormorant / Jost) */
+.artwrap .art{font-family:'Schibsted Grotesk',system-ui,sans-serif}
+.artwrap .sum{font-family:'Schibsted Grotesk',system-ui,sans-serif;font-style:normal;font-weight:400;font-size:22px;line-height:1.5}
+.artwrap .fig figcaption,.artwrap .note p,.artwrap .status{font-style:normal}
+/* the notebook theme was sized for Cormorant's small letters */
+.t-notebook .sec p,.t-notebook .ol li,.t-notebook .ul li{font-size:18px;line-height:1.7;font-weight:400}
+.t-notebook .fig figcaption{font-size:15px}
+.t-notebook .note p,.t-notebook .note ul{font-size:16px}
+.t-notebook .status{font-size:17px}
+.t-notebook .tags span{font-size:13px}
+.t-notebook .kicker{font-size:14px}
+
+/* Software guy at work pages: Syne */
+.t-notebook .ttl,.t-notebook .sec h2,.t-notebook .next strong,.t-notebook .ol li i{font-family:'Syne',sans-serif;font-weight:800;letter-spacing:-.01em}
+.t-notebook .ttl{font-size:clamp(56px,7vw,112px)}
+.t-notebook .sec h2{font-size:40px}
+
+/* Freelance pages: Unbounded */
+.t-modern .ttl,.t-modern .sec h2,.t-modern .next strong,.t-modern .ol li i{font-family:'Unbounded',sans-serif;font-weight:800;letter-spacing:-.02em;text-transform:none}
+.t-modern .ttl{font-size:clamp(52px,6.2vw,100px);line-height:.95}
+.t-modern .sec h2{font-size:36px;font-weight:700}
+.t-modern .next strong{font-size:32px}
+
+/* AI / ML pages: Darumadrop One */
+.t-cubist .ttl,.t-cubist .sec h2,.t-cubist .next strong,.t-cubist .num{font-family:'Darumadrop One',sans-serif;font-weight:400;letter-spacing:0}
+.t-cubist .sec h2{font-size:52px}
+
+/* Learning pages: Tilt Warp */
+.t-desk .ttl,.t-desk .sec h2,.t-desk .next strong{font-family:'Tilt Warp',sans-serif;font-weight:400;letter-spacing:-.01em;text-transform:none}
+.t-desk .sec h2{font-size:42px}
+
+@media (max-width: 900px){
+  .artwrap .sum{font-size:18px !important}
+  .t-modern .ttl{font-size:clamp(36px,10vw,56px) !important}
+  .t-notebook .ttl{font-size:clamp(44px,12vw,68px) !important}
+  .artwrap .sec h2{font-size:30px !important}
+  .t-modern .sec h2{font-size:26px !important}
+}
+/* phones: the wide display fonts need smaller headlines to fit */
+@media (max-width: 600px){
+  #top [style*="Fraunces"],#contact h2{font-variation-settings:'wdth' 112,'wght' 900}
+  #top h1{font-size:13vw !important}
+  #contact h2{font-size:14vw !important}
+  #everyday h2{font-size:9.6vw !important}
+  #freelance h2{font-size:15vw !important}
+}
+/* ==== END FONT TRIAL ==== */

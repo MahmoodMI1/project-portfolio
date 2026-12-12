@@ -46,6 +46,8 @@
     if (!animate){ track.offsetHeight; track.style.transition = ''; }
     var b = dots.querySelectorAll('button');
     for (var i = 0; i < b.length; i++) b[i].classList.toggle('on', i === current);
+    // tell the motion layer which chapter is landing (js/motion.js)
+    document.dispatchEvent(new CustomEvent('chapter', { detail: { section: screens[current], animate: !!animate } }));
   }
   // fromBelow: we came back up from the next section, so land at the bottom
   function goTo(i, instant, fromBelow){

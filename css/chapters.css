@@ -1,0 +1,87 @@
+/* ==== Chapter layouts: Freelance, AI / ML, Learning ====
+   Desktop is designed on the same 1440 x 900 canvas as the rest of the site
+   (js/script.js scales it down on smaller laptops). Phones stack everything. */
+
+.pcard{color:inherit;text-decoration:none}
+.ch-kicker{margin:0;font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase}
+
+/* ---------- Freelance: two staggered browser windows + pinned notes ---------- */
+#freelance .fl-layout{position:relative;height:100%;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:72px;align-items:center}
+#freelance .fl-intro{display:flex;flex-direction:column;gap:20px}
+#freelance .ch-kicker{color:#8A4B2E}
+#freelance .fl-rule{display:block;width:72px;height:2px;background:#B5654A}
+#freelance .fl-lead{margin:0;font-size:20px;line-height:1.55;color:#3A342C}
+#freelance .fl-aside{margin:0;padding-left:14px;border-left:2px solid rgba(181,101,74,.45);font-size:15px;line-height:1.55;color:#6A5F52}
+#freelance .fl-windows{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+#freelance .fl-item{position:relative;display:flex;flex-direction:column}
+#freelance .fl-item:nth-child(2){padding-top:132px}
+#freelance .fl-win{display:flex;flex-direction:column;background:#FBF8F3;box-shadow:0 30px 60px rgba(60,45,30,.16),0 2px 6px rgba(60,45,30,.08)}
+#freelance .fl-shot{display:block;width:100%;height:214px;object-fit:cover;object-position:top}
+#freelance .fl-body{display:flex;flex-direction:column;gap:8px;padding:20px 24px 24px}
+#freelance .fl-type{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#6A5F52}
+#freelance .fl-name{font-family:'Unbounded',sans-serif;font-weight:700;font-size:24px;line-height:1.1;letter-spacing:-.02em;color:#23201C}
+#freelance .fl-desc{font-size:15.5px;line-height:1.55;color:#4A4238}
+/* paper notes pinned into the gaps the stagger leaves */
+#freelance .fl-pin{position:absolute;z-index:3;width:228px;padding:16px 18px 14px;background:#FFF5D6;color:#3A342C;box-shadow:0 14px 28px rgba(60,45,30,.2),0 1px 2px rgba(60,45,30,.12);font-size:13.5px;line-height:1.35}
+#freelance .fl-pin::before{content:'';position:absolute;top:-9px;left:50%;width:62px;height:20px;margin-left:-31px;background:rgba(255,255,255,.55);box-shadow:0 1px 2px rgba(0,0,0,.08);rotate:-3deg}
+#freelance .fl-pin p{margin:0 0 8px}
+#freelance .fl-pin p:last-child{margin:0}
+#freelance .fl-pin b{font-family:'Unbounded',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;color:#B5654A;margin-right:4px;font-variant-numeric:tabular-nums}
+#freelance .fl-pin-small{font-size:13px;color:#6A5F52}
+#freelance .fl-pin--below{top:calc(100% + 26px);left:30px;rotate:-3deg}
+#freelance .fl-pin--above{top:6px;right:28px;rotate:2.5deg}
+
+/* ---------- AI / ML: the path + two cards ---------- */
+#ai .ai-layout{position:relative;height:100%;max-width:800px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+#ai .ai-intro{display:flex;flex-direction:column;gap:16px;max-width:640px}
+#ai .ai-lead{margin:0;font-size:19px;line-height:1.55;color:#F3EEE6}
+/* floating HiRISE patches, placed in the empty sky around the planet */
+#ai .ai-patches{position:absolute;inset:0;pointer-events:none;z-index:1}
+#ai .ai-patch{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);pointer-events:auto;background-image:url(../assets/mars-hirise.jpg);background-size:420px auto;background-position:var(--bx) var(--by);border:2px solid rgba(243,238,230,.85);border-radius:3px;box-shadow:0 18px 36px rgba(0,0,0,.45);rotate:var(--r)}
+#ai .ai-patch::after{content:'227 \00d7  227 patch';position:absolute;left:50%;top:calc(100% + 8px);translate:-50% 0;white-space:nowrap;padding:3px 7px;border-radius:999px;background:#FF8A3D;color:#16161E;font-family:'JetBrains Mono',monospace;font-size:10px;opacity:0;transition:opacity .2s ease}
+#ai .ai-patch:hover::after{opacity:1}
+#ai .ai-credit{position:absolute;left:930px;top:66px;width:210px;font-size:10px;line-height:1.4;letter-spacing:.04em;color:rgba(243,238,230,.55)}
+#ai .ai-intro,#ai .ai-cards{position:relative;z-index:2}
+#ai .ai-cards{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#ai .ai-card{display:flex;flex-direction:column;background:#F4EFE6;border-radius:4px;overflow:hidden;box-shadow:0 34px 70px rgba(0,0,0,.5)}
+#ai .ai-img{display:block;width:100%;height:124px;object-fit:cover}
+#ai .ai-body{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px 20px 20px}
+#ai .ai-pill{padding:5px 10px;border-radius:999px;background:#FF8A3D;font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#16161E}
+#ai .ai-name{font-family:'Darumadrop One',sans-serif;font-size:26px;line-height:1.05;color:#16161E}
+#ai .ai-desc{font-size:14.5px;line-height:1.5;color:#3A3A44}
+#ai .ai-stats{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#5E5E6A}
+#ai .ai-stats b{font-size:17px;font-weight:700;letter-spacing:0;color:#16161E;margin-right:3px;font-variant-numeric:tabular-nums}
+
+/* ---------- Learning: the two projects as an open notebook ---------- */
+#learning .le-layout{position:relative;height:100%;max-width:800px;display:flex;flex-direction:column;justify-content:center;gap:30px}
+#learning .le-intro{display:flex;flex-direction:column;gap:16px;max-width:640px}
+#learning .le-lead{margin:0;font-size:19px;line-height:1.55;color:#F6EFE2}
+#learning .le-book{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:720px;perspective:2000px;filter:drop-shadow(0 34px 44px rgba(0,0,0,.5))}
+#learning .le-page{position:relative;display:flex;flex-direction:column;gap:9px;min-height:330px;padding:28px 30px 24px;color:#1B2426;background-color:#F7F1E4;background-image:linear-gradient(rgba(31,94,85,.09) 1px,transparent 1px);background-size:100% 27px;background-position:0 12px}
+#learning .le-page--l{border-radius:6px 0 0 6px;box-shadow:inset -26px 0 30px -18px rgba(60,40,20,.35);transform-origin:right center}
+#learning .le-page--r{border-radius:0 6px 6px 0;box-shadow:inset 26px 0 30px -18px rgba(60,40,20,.35);transform-origin:left center;backface-visibility:hidden}
+#learning .le-pill{align-self:flex-start;padding:5px 10px;border-radius:999px;background:#B8F0DC;font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#16161E}
+#learning .le-name{font-family:'Tilt Warp',sans-serif;font-size:25px;line-height:1.05;color:#16161E}
+#learning .le-desc{font-size:14.5px;line-height:1.5;color:#334043}
+#learning .le-checks{display:flex;flex-direction:column;gap:7px;margin:4px 0 0;padding:0;list-style:none}
+#learning .le-checks li{position:relative;padding-left:26px;font-size:13.5px;line-height:1.4;color:#334043}
+#learning .le-checks li::before{content:'';position:absolute;left:0;top:1px;width:15px;height:15px;border:1.5px solid #1F5E55;border-radius:3px;box-sizing:border-box}
+#learning .le-checks li.done{color:#16161E}
+#learning .le-checks li.done::before{background:#B8F0DC}
+#learning .le-checks li.done::after{content:'';position:absolute;left:5px;top:3px;width:5px;height:9px;border:solid #16161E;border-width:0 2px 2px 0;rotate:45deg}
+#learning .le-tags{margin-top:auto;font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#55615F}
+
+/* ---------- phones and small screens: everything stacks ---------- */
+@media (max-width: 900px){
+  #freelance .fl-layout,#ai .ai-layout,#learning .le-layout{height:auto;display:flex;flex-direction:column;gap:32px}
+  #freelance .fl-windows{grid-template-columns:1fr;gap:28px}
+  #freelance .fl-item:nth-child(2){padding-top:0}
+  #freelance .fl-pin{position:relative;top:auto;left:auto;right:auto;width:auto;margin:-14px 18px 0}
+  #freelance .fl-item:nth-child(2) .fl-pin{order:2}
+  #ai .ai-patches{display:none}
+  #ai .ai-cards{grid-template-columns:1fr}
+  #learning .le-book{grid-template-columns:1fr}
+  #learning .le-page{min-height:0}
+  #learning .le-page--l{border-radius:6px 6px 0 0;box-shadow:inset 0 -22px 26px -18px rgba(60,40,20,.3)}
+  #learning .le-page--r{border-radius:0 0 6px 6px;box-shadow:inset 0 22px 26px -18px rgba(60,40,20,.3);backface-visibility:visible}
+}
